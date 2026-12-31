@@ -8,33 +8,59 @@
 <link rel="icon" href="computer.svg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
-<header><a class="logo" href="#top"><b>✳</b> CY2507</a>
-<nav><a href="#about">소개</a><a href="#work">프로젝트</a><a href="https://github.com/CY2507">GitHub ↗</a></nav></header>
+<body>
+<header>
+  <a class="logo" href="#about">CY2507 <small>Web Developer</small></a>
+  <nav aria-label="페이지 메뉴">
+    <a href="#about" aria-current="location">소개</a>
+    <a href="#work">프로젝트</a>
+  </nav>
+  <a class="github" href="https://github.com/CY2507">GitHub ↗</a>
+</header>
 <main>
 <section id="about">
-<div><small>WEB DEVELOPER</small>
-<h1>안녕하세요,<br><em>CY2507</em>입니다.</h1>
-<p>반복되는 일을 줄여 주는 웹 도구를 만듭니다.<br>직접 만든 프로젝트와 코드를 이곳에 모았습니다.</p>
-<a class="button" href="#work">프로젝트 보기　↓</a></div>
-<img src="computer.svg" alt="웃는 얼굴의 파란색 레트로 컴퓨터">
+  <div class="window">
+    <div class="titlebar" aria-hidden="true"><span></span></div>
+    <div class="intro">
+      <h1>반복되는 일을 줄이는<br><strong>웹 도구</strong>를 만듭니다.</h1>
+      <p>안녕하세요, 웹 개발자 CY2507입니다.<br>직접 만든 프로젝트와 코드를 이곳에 모았습니다.</p>
+    </div>
+    <a class="down" href="#work">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+  </div>
 </section>
 <section id="work">
-<h2>프로젝트 <sup>02</sup></h2>
-<div class="cards">
+<h2>프로젝트</h2>
 <article>
-<a class="cover timer" href="https://cy2507.github.io/BDO-Processing-Timer/" aria-label="가공 타이머 실행"><span>00:15<span style="opacity:.55">:00</span></span></a>
+<a class="cover timer" href="https://cy2507.github.io/BDO-Processing-Timer/" aria-label="가공 타이머 실행"><span>00:15<small>:00</small></span></a>
+<div>
 <h3>검은사막 가공 타이머</h3>
 <p>게임에서 가공에 걸리는 시간을 설정하고 알림을 받을 수 있는 웹 타이머입니다.</p>
 <a href="https://cy2507.github.io/BDO-Processing-Timer/">실행하기 ↗</a><a href="https://github.com/CY2507/BDO-Processing-Timer">소스 코드 ↗</a>
+</div>
 </article>
 <article>
 <a class="cover demo" href="https://cy2507.github.io/portfolio-site/" aria-label="포트폴리오 예제 열기"><span>&lt;haneul /&gt;</span></a>
+<div>
 <h3>개발자 포트폴리오 템플릿</h3>
 <p>HTML, CSS, JavaScript로 만든 반응형 웹사이트 예제입니다. 프로필과 프로젝트를 한눈에 살펴볼 수 있습니다.</p>
 <a href="https://cy2507.github.io/portfolio-site/">사이트 보기 ↗</a><a href="https://github.com/CY2507/portfolio-site">소스 코드 ↗</a>
+</div>
 </article>
-</div></section>
+</section>
 </main>
-<footer>© CY2507<a href="#top">맨 위로 ↑</a></footer>
+<footer>© CY2507<a href="#about">맨 위로 ↑</a></footer>
+<script>
+  const links = document.querySelectorAll('nav a');
+  const work = document.getElementById('work');
+
+  function updateMenu() {
+    const inWork = work.getBoundingClientRect().top <= window.innerHeight * 0.4;
+    links[0].setAttribute('aria-current', inWork ? 'false' : 'location');
+    links[1].setAttribute('aria-current', inWork ? 'location' : 'false');
+  }
+
+  window.addEventListener('scroll', updateMenu, { passive: true });
+  window.addEventListener('resize', updateMenu);
+  updateMenu();
+</script>
 </body></html>
